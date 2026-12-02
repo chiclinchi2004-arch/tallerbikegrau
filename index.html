@@ -24,7 +24,33 @@
     body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; color: #f2f4f5; background: #000; }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; cursor: pointer; }
-    .topbar { background: var(--navy); color: #eaf6fb; text-align: center; padding: 9px 16px; font-size: 13px; letter-spacing: .3px; }
+
+    /* Barra superior con marquesina continua */
+    .topbar {
+      background: var(--navy);
+      color: #eaf6fb;
+      padding: 8px 0;
+      font-size: 12px;
+      letter-spacing: .4px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .topbar-track {
+      display: inline-flex;
+      width: max-content;
+      animation: marquesina-topbar 18s linear infinite;
+    }
+    .topbar:hover .topbar-track {
+      animation-play-state: paused;
+    }
+    .topbar-track span {
+      padding-right: 54px;
+    }
+    @keyframes marquesina-topbar {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
     header { position: sticky; top: 0; z-index: 20; background: rgba(0,0,0,.88); backdrop-filter: blur(12px); border-bottom: 1px solid #1d2225; }
     .nav { max-width: 1160px; margin: auto; padding: 12px 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: flex; align-items: center; gap: 11px; font-weight: 900; letter-spacing: .8px; color: #fff; }
@@ -230,7 +256,15 @@
   </style>
 </head>
 <body>
-  <div class="topbar">TALLER BIKE GRAU · ACCESORIOS · REPUESTOS · SERVICE</div>
+  <div class="topbar" aria-label="Taller Bike Grau">
+    <div class="topbar-track">
+      <span>TALLER BIKE GRAU · ACCESORIOS · REPUESTOS · SERVICE</span>
+      <span>TALLER BIKE GRAU · ACCESORIOS · REPUESTOS · SERVICE</span>
+      <span>TALLER BIKE GRAU · ACCESORIOS · REPUESTOS · SERVICE</span>
+      <span>TALLER BIKE GRAU · ACCESORIOS · REPUESTOS · SERVICE</span>
+    </div>
+  </div>
+
   <header>
     <div class="nav">
       <a class="brand" href="#inicio">
@@ -327,7 +361,7 @@
           <div class="contact-card">
             <h3><span class="ico-marca ico-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#06141c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Ubicación y horarios</h3>
             <p><strong>O'Brien 1258, San José, Mendoza</strong></p>
-            <p>Agregá acá los días y horarios de atención.</p>
+            <p>Lunes a Viernes de 9 am a 19:30 pm, Sabados de 9 am a 12:30 pm .</p>
             <p class="cta"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=O%27Brien+1258,+San+Jos%C3%A9,+M5519+Mendoza" target="_blank" rel="noopener">Cómo llegar</a></p>
           </div>
         </div>
@@ -347,8 +381,8 @@
     // =========================================================
     // CONFIGURÁ TU WHATSAPP (ej: "5492611234567")
     // =========================================================
-    const WHATSAPP_NUMERO = "";
-    const INSTAGRAM_URL = "";
+    const WHATSAPP_NUMERO = "+54 9 261 543-3545";
+    const INSTAGRAM_URL = "https://www.instagram.com/tallerbikegrau/";
 
     // =========================================================
     // PRODUCTOS (sin depender de productos.js)
