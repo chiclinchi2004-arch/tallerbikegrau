@@ -213,7 +213,6 @@
     .checkout-btn:disabled { opacity:.4; cursor:not-allowed; }
     .cart-empty { color:var(--muted); text-align:center; padding:40px 12px; }
     @media (max-width:480px) { .cart-fab { right:12px; bottom:12px; } .cart-panel { padding:16px; } }
-
   </style>
 </head>
 <body>
@@ -243,8 +242,6 @@
     </div>
   </main>
 
-
-
   <button class="cart-fab" id="cartFab" onclick="abrirCarrito()" aria-label="Abrir carrito">🛒 Mi carrito <span class="cart-count" id="cartCount">0</span></button>
   <div class="cart-backdrop" id="cartBackdrop" onclick="cerrarCarrito()"></div>
   <aside class="cart-panel" id="cartPanel" aria-label="Carrito de compras">
@@ -264,8 +261,18 @@
       { nombre: "Stems", descripcion: "Variedad en colores y medidas.", precio: "", imagen: "fotos/stems.jpg", emoji: "🔩" },
       { nombre: "T-Elite líquido antipinchaduras", descripcion: "Sellador antipinchaduras de 500 ml. Industria Argentina.", precio: "", imagen: "fotos/elite.jpg", emoji: "🧴" },
       { nombre: "Masas", descripcion: "Consultá medidas, cantidad de agujeros y disponibilidad.", precio: "", imagen: "fotos/masas.jpg", emoji: "🛞" },
-      { nombre: "Bicicleta mountain bike", descripcion: "Rodados 26, 27.5 y 29.", precio: "", imagen: "", emoji: "🚵" },
-      { nombre: "Manubrios", descripcion: "Distintos modelos y medidas. Consultá disponibilidad.", precio: "", imagen: "", emoji: "🛠️" }
+      { nombre: "Puños", descripcion: "Variedad en colores y modelos", precio: "", imagen: "fotos/puños.jpg", emoji: "🚵" },
+      { nombre: "Manubrios", descripcion: "Distintos modelos y medidas. Consultá disponibilidad.", precio: "", imagen: "fotos/Manubrios.jpg", emoji: "🛠️" },
+      { nombre: "Masas", descripcion: "Variedades medidas y colores", precio: "", imagen: "fotos/masas2.jpg", emoji: "🛞" },
+      { nombre: "Stems", descripcion: "Variedades en medidas de stems y colores", precio: "", imagen: "fotos/stem2.jpg", emoji: "⭕" },
+      { nombre: "Stems", descripcion: "Stems en varias medidas y colores.", precio: "", imagen: "fotos/stem3.jpg", emoji: "⛓️" },
+      { nombre: "Pedales", descripcion: "Pedales con pines en distintos colores y modelos", precio: "", imagen: "fotos/pedales2.jpg", emoji: "💿" },
+      { nombre: "Pastillas de freno", descripcion: "Repuestos para frenos a disco hidráulicos y mecánicos.", precio: "", imagen: "fotos/pastillas.jpg", emoji: "🛑" },
+      { nombre: "Puños", descripcion: "Puños ergonómicos y de silicona con traba o a presión.", precio: "", imagen: "fotos/punos.jpg", emoji: "🤝" },
+      { nombre: "Asientos", descripcion: "Asientos MTB y urbanos. Consultá comodidad y modelos.", precio: "", imagen: "fotos/asientos.jpg", emoji: "🪑" },
+      { nombre: "Luces delantera y trasera", descripcion: "Iluminación LED recargable o a pila para salir a rodar.", precio: "", imagen: "fotos/luces.jpg", emoji: "🔦" },
+      { nombre: "Infladores", descripcion: "Infladores de mano y de pie con distintos picos.", precio: "", imagen: "fotos/infladores.jpg", emoji: "💨" },
+      { nombre: "Cadenas de seguridad", descripcion: "Lingas y cadenas reforzadas con llave para dejar la bici segura.", precio: "", imagen: "fotos/seguridad.jpg", emoji: "🔒" }
     ];
 
     let carrito = {};
@@ -382,6 +389,5 @@ ${total}
     render();
     actualizarCarrito();
   </script>
-
 </body>
 </html>
