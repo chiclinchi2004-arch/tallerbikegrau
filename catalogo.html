@@ -68,7 +68,7 @@
       font-size: 13px;
       line-height: 1.45;
     }
-    main { padding: 18px 12px 48px; }
+    main { padding: 18px 12px 68px; }
     .tools {
       display: flex;
       flex-wrap: wrap;
@@ -93,6 +93,158 @@
       margin-bottom: 12px;
     }
 
+    /* Panel Admin */
+    .admin-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--blue);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    body.admin-activo .admin-panel { display: block; }
+    .admin-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .admin-head h2 { margin: 0; font-size: 16px; color: var(--blue); }
+    .admin-head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .export-btn {
+      border: 0;
+      background: var(--blue);
+      color: #06141c;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .export-btn:hover { background: #fff; }
+    .admin-form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 760px) {
+      .admin-form { grid-template-columns: 1fr 1fr; }
+      .admin-form .full { grid-column: 1 / -1; }
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid #2a3135;
+      background: #151a1c;
+      color: #fff;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .field input:focus, .field textarea:focus {
+      outline: 2px solid var(--blue);
+      border-color: var(--blue);
+    }
+    .preview-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .preview-box {
+      width: 84px;
+      height: 64px;
+      border-radius: 8px;
+      border: 1px dashed #3a484e;
+      background: #151a1c;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .preview-box img { width: 100%; height: 100%; object-fit: cover; }
+    .publish-btn {
+      border: 0;
+      background: #25d366;
+      color: #062b17;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .publish-btn:hover { filter: brightness(1.06); }
+    .del-prod-btn {
+      display: none;
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      z-index: 3;
+      border: 0;
+      background: rgba(180, 28, 28, 0.92);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    body.admin-activo .del-prod-btn { display: block; }
+
+    /* Modal login admin */
+    .login-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, .82);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .login-backdrop.open { display: flex; }
+    .login-box {
+      width: 100%;
+      max-width: 360px;
+      background: #101719;
+      border: 1px solid #34434a;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .login-box h3 { margin: 0 0 6px; font-size: 18px; }
+    .login-box p { margin: 0 0 12px; font-size: 12px; color: var(--muted); }
+    .login-box input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #2a3135;
+      background: #151a1c;
+      color: #fff;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .login-actions { display: flex; gap: 8px; justify-content: flex-end; }
+    .cancel-btn {
+      border: 1px solid #3a484e;
+      background: #1b2529;
+      color: #fff;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
     /* En celular: 2 columnas compactas para ver ~4 productos en pantalla */
     .grid {
       display: grid;
@@ -110,6 +262,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      position: relative;
       transition: .2s ease;
     }
     .card:hover {
@@ -236,11 +389,59 @@
       <div class="tools">
         <input id="buscador" class="search" type="search" placeholder="Buscar producto...">
       </div>
+
+      <section id="adminPanel" class="admin-panel" aria-label="Panel de administración del catálogo">
+        <div class="admin-head">
+          <h2>Agregar publicación al catálogo</h2>
+          <div class="admin-head-actions">
+            <button id="exportHtmlBtn" class="export-btn" type="button">Descargar catalogo.html actualizado</button>
+            <button id="salirAdminBtn" class="cancel-btn" type="button">Ocultar panel</button>
+          </div>
+        </div>
+        <form id="adminForm" class="admin-form">
+          <div class="field">
+            <label for="prodNombre">Nombre del producto *</label>
+            <input id="prodNombre" type="text" placeholder="Ej: Cubierta 29x2.25" required>
+          </div>
+          <div class="field">
+            <label for="prodPrecio">Precio (opcional)</label>
+            <input id="prodPrecio" type="text" placeholder="Ej: $ 42.000">
+          </div>
+          <div class="field full">
+            <label for="prodDescripcion">Descripción *</label>
+            <textarea id="prodDescripcion" rows="2" placeholder="Detalles, medida, color o estado..." required></textarea>
+          </div>
+          <div class="field full">
+            <label for="prodFoto">Foto del producto *</label>
+            <input id="prodFoto" type="file" accept="image/*" required>
+            <div class="preview-wrap">
+              <div id="fotoPreview" class="preview-box">Sin foto</div>
+              <span style="font-size:11px;color:var(--muted);">La imagen se ajusta automáticamente para mantener el catálogo liviano.</span>
+            </div>
+          </div>
+          <div class="field full">
+            <button type="submit" class="publish-btn">Publicar producto</button>
+          </div>
+        </form>
+      </section>
+
       <div id="contador" class="count"></div>
       <div id="grilla" class="grid"></div>
       <div id="vacio" class="empty">No se encontraron productos con esa búsqueda.</div>
     </div>
   </main>
+
+  <div id="loginBackdrop" class="login-backdrop" role="dialog" aria-modal="true" aria-label="Acceso de administrador">
+    <div class="login-box">
+      <h3>Acceso Admin</h3>
+      <p>Ingresá la clave para agregar o quitar publicaciones.</p>
+      <input id="loginClave" type="password" placeholder="Clave de administrador">
+      <div class="login-actions">
+        <button id="loginCancelar" class="cancel-btn" type="button">Cancelar</button>
+        <button id="loginEntrar" class="btn" type="button">Entrar</button>
+      </div>
+    </div>
+  </div>
 
   <button class="cart-fab" id="cartFab" onclick="abrirCarrito()" aria-label="Abrir carrito">🛒 Mi carrito <span class="cart-count" id="cartCount">0</span></button>
   <div class="cart-backdrop" id="cartBackdrop" onclick="cerrarCarrito()"></div>
@@ -253,9 +454,11 @@
   <script>
     // WhatsApp de Grau Bike (formato internacional, sin + ni espacios)
     const WHATSAPP_NUMERO = "5492615433545";
+    // Clave para abrir el panel de administración (atajo en PC: Ctrl+Shift+A o Alt+A)
+    const ADMIN_CLAVE = "graubike2026";
 
-    // Catálogo: podés seguir agregando o editando productos en esta lista.
-    const PRODUCTOS = [
+    // Catálogo base: podés seguir agregando o editando productos en esta lista.
+    const PRODUCTOS_BASE = [
       { nombre: "Pedales", descripcion: "Pedales de plataforma Ximeng. Consultá colores y disponibilidad.", precio: "$ 38.000", imagen: "fotos/pedales.jpg", emoji: "⚙️" },
       { nombre: "Stem", descripcion: "Stem violeta. Consultá medidas y disponibilidad.", precio: "", imagen: "fotos/stem.png", emoji: "🔩" },
       { nombre: "Stems", descripcion: "Variedad en colores y medidas.", precio: "", imagen: "fotos/stems.jpg", emoji: "🔩" },
@@ -275,8 +478,25 @@
       { nombre: "Cadenas de seguridad", descripcion: "Lingas y cadenas reforzadas con llave para dejar la bici segura.", precio: "", imagen: "fotos/seguridad.jpg", emoji: "🔒" }
     ];
 
+    let PRODUCTOS = [...PRODUCTOS_BASE];
+    try {
+      const guardados = JSON.parse(localStorage.getItem("graubike_productos_admin") || "null");
+      if (Array.isArray(guardados) && guardados.length) PRODUCTOS = guardados;
+    } catch { PRODUCTOS = [...PRODUCTOS_BASE]; }
+
     let carrito = {};
     try { carrito = JSON.parse(localStorage.getItem("graubike_carrito") || "{}"); } catch { carrito = {}; }
+
+    let esAdmin = false;
+    let fotoBase64Actual = "";
+
+    function guardarProductos() {
+      try {
+        localStorage.setItem("graubike_productos_admin", JSON.stringify(PRODUCTOS));
+      } catch {
+        alert("El almacenamiento del navegador está lleno. Probá usar una foto más liviana o descargar el HTML.");
+      }
+    }
 
     function precioNumerico(precio) {
       if (!precio) return null;
@@ -367,14 +587,135 @@ ${total}
       const q = document.getElementById("buscador").value.trim().toLowerCase();
       const filtrados = PRODUCTOS.filter(p => !q || (p.nombre + " " + p.descripcion).toLowerCase().includes(q));
       document.getElementById("contador").textContent = filtrados.length + (filtrados.length === 1 ? " producto" : " productos");
-      document.getElementById("grilla").innerHTML = filtrados.map(p => {
+      document.getElementById("grilla").innerHTML = filtrados.map((p, idx) => {
         const imgHtml = p.imagen ? `<img src="${p.imagen}" alt="${p.nombre}" loading="lazy" onerror="this.remove()">` : "";
-        return `<article class="card"><div class="thumb"><span>${p.emoji || "🚲"}</span>${imgHtml}</div><div class="body"><h2>${p.nombre}</h2><p>${p.descripcion}</p><div class="foot"><span class="price">${p.precio || "Consultar"}</span><button class="add-btn" data-nombre="${p.nombre}">Agregar +</button></div></div></article>`;
+        return `<article class="card"><button class="del-prod-btn" data-index="${idx}" title="Eliminar producto">✕</button><div class="thumb"><span>${p.emoji || "🚲"}</span>${imgHtml}</div><div class="body"><h2>${p.nombre}</h2><p>${p.descripcion}</p><div class="foot"><span class="price">${p.precio || "Consultar"}</span><button class="add-btn" data-nombre="${p.nombre}">Agregar +</button></div></div></article>`;
       }).join("");
       document.getElementById("vacio").style.display = filtrados.length ? "none" : "block";
     }
+
+    // Eventos Admin (oculto en PC: Ctrl+Shift+A o Alt+A)
+    const loginBackdrop = document.getElementById("loginBackdrop");
+    const loginClave = document.getElementById("loginClave");
+
+    function abrirAccesoAdmin() {
+      if (esAdmin) {
+        esAdmin = false;
+        document.body.classList.remove("admin-activo");
+      } else {
+        loginClave.value = "";
+        loginBackdrop.classList.add("open");
+        loginClave.focus();
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const tecla = (e.key || "").toLowerCase();
+      if ((e.ctrlKey && e.shiftKey && tecla === "a") || (e.altKey && tecla === "a")) {
+        e.preventDefault();
+        abrirAccesoAdmin();
+      }
+    });
+
+    document.getElementById("salirAdminBtn").addEventListener("click", () => {
+      esAdmin = false;
+      document.body.classList.remove("admin-activo");
+    });
+
+    document.getElementById("loginCancelar").addEventListener("click", () => {
+      loginBackdrop.classList.remove("open");
+    });
+
+    document.getElementById("loginEntrar").addEventListener("click", () => {
+      if (loginClave.value === ADMIN_CLAVE) {
+        esAdmin = true;
+        document.body.classList.add("admin-activo");
+        loginBackdrop.classList.remove("open");
+      } else {
+        alert("Clave incorrecta.");
+      }
+    });
+
+    loginClave.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("loginEntrar").click();
+    });
+
+    document.getElementById("prodFoto").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxLado = 700;
+          let w = img.width, h = img.height;
+          if (w > h && w > maxLado) { h = Math.round((h * maxLado) / w); w = maxLado; }
+          else if (h > maxLado) { w = Math.round((w * maxLado) / h); h = maxLado; }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          fotoBase64Actual = canvas.toDataURL("image/jpeg", 0.82);
+          document.getElementById("fotoPreview").innerHTML = `<img src="${fotoBase64Actual}" alt="Vista previa">`;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("adminForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById("prodNombre").value.trim();
+      const precio = document.getElementById("prodPrecio").value.trim();
+      const descripcion = document.getElementById("prodDescripcion").value.trim();
+      if (!nombre || !descripcion || !fotoBase64Actual) {
+        alert("Completá el nombre, la descripción y seleccioná una foto.");
+        return;
+      }
+      PRODUCTOS.unshift({
+        nombre,
+        descripcion,
+        precio,
+        imagen: fotoBase64Actual,
+        emoji: "🚲"
+      });
+      guardarProductos();
+      render();
+      actualizarCarrito();
+      e.target.reset();
+      fotoBase64Actual = "";
+      document.getElementById("fotoPreview").textContent = "Sin foto";
+    });
+
+    document.getElementById("exportHtmlBtn").addEventListener("click", () => {
+      let htmlActual = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      htmlActual = htmlActual.replace(' class="admin-activo"', '').replace('class="admin-activo"', '');
+      const bloqueBase = `const PRODUCTOS_BASE = ${JSON.stringify(PRODUCTOS, null, 6)};`;
+      htmlActual = htmlActual.replace(/const PRODUCTOS_BASE = \[[\s\S]*?\];/, bloqueBase);
+      const blob = new Blob([htmlActual], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "catalogo.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
     document.getElementById("buscador").addEventListener("input", render);
     document.getElementById("grilla").addEventListener("click", e => {
+      const delBtn = e.target.closest(".del-prod-btn");
+      if (delBtn && esAdmin) {
+        const idx = Number(delBtn.dataset.index);
+        if (Number.isInteger(idx) && PRODUCTOS[idx]) {
+          if (confirm(`¿Eliminar "${PRODUCTOS[idx].nombre}" del catálogo?`)) {
+            PRODUCTOS.splice(idx, 1);
+            guardarProductos();
+            render();
+            actualizarCarrito();
+          }
+        }
+        return;
+      }
       const btn = e.target.closest(".add-btn");
       if (btn) agregarAlCarrito(btn.dataset.nombre);
     });
@@ -391,3 +732,4 @@ ${total}
   </script>
 </body>
 </html>
+```[cite: 5]
